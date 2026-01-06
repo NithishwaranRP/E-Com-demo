@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #16a34a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #15803d;
+}
+
+/* Smooth transitions */
+* {
+    transition-property: color, background-color, border-color, transform, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Interactive hover effects */
+.hover-lift:hover {
+    transform: translateY(-4px);
+}
+
+/* Button animations */
+@keyframes pulse-green {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.animate-pulse-green {
+    animation: pulse-green 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Premium E-commerce Styles */
+@layer components {
+    /* Mobile-first responsive buttons */
+    .btn-primary {
+        @apply bg-green-600 hover:bg-green-700 text-white font-semibold rounded-md transition-all duration-200;
+        @apply px-4 py-2 text-sm;
+        @apply sm:px-6 sm:py-2.5 sm:text-base;
+        @apply active:scale-95;
+        min-height: 44px; /* Touch-friendly */
+    }
+    
+    .btn-secondary {
+        @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-md transition-all duration-200;
+        @apply px-4 py-2 text-sm;
+        @apply sm:px-6 sm:py-2.5 sm:text-base;
+        @apply active:scale-95;
+        min-height: 44px;
+    }
+    
+    /* Premium input fields */
+    .input-field {
+        @apply w-full px-4 py-3 border border-gray-300 rounded-md;
+        @apply focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent;
+        @apply text-sm sm:text-base;
+        @apply transition-all duration-200;
+        min-height: 44px;
+    }
+    
+    /* Icon buttons - touch friendly */
+    .icon-btn {
+        @apply p-2 rounded-full transition-all duration-200;
+        @apply active:scale-95;
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Product card */
+    .product-card {
+        @apply bg-white border border-gray-200 rounded-lg overflow-hidden;
+        @apply hover:shadow-xl transition-all duration-300;
+        @apply hover:-translate-y-1;
+    }
+    
+    /* Mobile navigation */
+    .mobile-menu {
+        @apply fixed inset-0 bg-white z-50 transform transition-transform duration-300 ease-in-out;
+        @apply lg:hidden;
+        overflow-y: auto;
+    }
+    
+    .mobile-menu-hidden {
+        @apply translate-x-full;
+    }
+    
+    .mobile-menu-visible {
+        @apply translate-x-0;
+    }
+}
+
+/* Responsive typography */
+@layer utilities {
+    .text-responsive-xs {
+        @apply text-xs sm:text-sm;
+    }
+    
+    .text-responsive-sm {
+        @apply text-sm sm:text-base;
+    }
+    
+    .text-responsive-base {
+        @apply text-base sm:text-lg;
+    }
+    
+    .text-responsive-lg {
+        @apply text-lg sm:text-xl;
+    }
+    
+    .text-responsive-xl {
+        @apply text-xl sm:text-2xl;
+    }
+    
+    .text-responsive-2xl {
+        @apply text-2xl sm:text-3xl;
+    }
+    
+    .text-responsive-3xl {
+        @apply text-3xl sm:text-4xl;
+    }
+    
+    .text-responsive-4xl {
+        @apply text-4xl sm:text-5xl;
+    }
+}
+
+/* Mobile-specific styles */
+@media (max-width: 640px) {
+    /* Ensure touch targets are at least 44x44px */
+    button, a.btn-primary, a.btn-secondary, input, select {
+        min-height: 44px;
+    }
+    
+    /* Better spacing on mobile */
+    .container {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    /* Mobile menu styles */
+    .mobile-menu {
+        padding-top: 4rem;
+    }
+}
+
+/* Touch-friendly for mobile */
+@media (hover: none) and (pointer: coarse) {
+    button, a, input, select {
+        -webkit-tap-highlight-color: rgba(22, 163, 74, 0.2);
+    }
+}
+
+/* Line clamp utility (Tailwind 3.3+ has this built-in) */
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Touch manipulation for better mobile performance */
+.touch-manipulation {
+    touch-action: manipulation;
+}
+
+/* Cart notification animation */
+@keyframes slide-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+}
+
+/* Mobile notification */
+@media (max-width: 640px) {
+    #cart-notification {
+        right: 1rem;
+        left: 1rem;
+        max-width: none;
+    }
+}
+
+/* Quantity Controls */
+.quantity-btn {
+    min-width: 36px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.quantity-input {
+    -moz-appearance: textfield;
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Pagination Styles */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.pagination a,
+.pagination span {
+    padding: 0.5rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: #374151;
+    transition: all 0.2s;
+}
+
+.pagination a:hover {
+    background-color: #16a34a;
+    color: white;
+    border-color: #16a34a;
+}
+
+.pagination .active span {
+    background-color: #16a34a;
+    color: white;
+    border-color: #16a34a;
+}
+
+/* Premium hover effects - desktop only */
+@media (hover: hover) {
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+}
+
